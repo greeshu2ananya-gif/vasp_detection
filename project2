@@ -314,8 +314,151 @@ ls
 # git pull = git fetch + git merge.
 # git push = Uploads local commits to GitHub.
 # git commit = Saves changes in the local repository.
----------------------------------------------------------------------------------------------------------------------------------------------------
-*******************************************************************************************************************************************************************************************************
-
 # git push = Uploads local commits to GitHub.
 # git commit = Saves changes in the local repository.
+---------------------------------------------------------------------------------------------------------------------------------------------------
+***************************************************************************************************************************************************
+prog2
+
+
+
+# STEP 1: CHECK JAVA AND MAVEN
+java -version
+mvn -version
+
+# (Java and Maven version details should appear.)
+
+# STEP 2: CREATE MAVEN PROJECT
+mvn archetype:generate -DgroupId=com.example -DartifactId=helloworld -DarchetypeArtifactId=maven-archetype-quickstart -DinteractiveMode=false
+
+# (Expected: BUILD SUCCESS. Creates helloworld project.)
+# (IMPORTANT: Run this only once. If helloworld already exists, skip this command.)
+
+# STEP 3: ENTER PROJECT DIRECTORY
+cd helloworld
+
+# STEP 4: DISPLAY PROJECT STRUCTURE
+tree
+
+# (Shows pom.xml, src, main, test, App.java and AppTest.java.)
+
+# STEP 5: OPEN POM.XML
+gedit pom.xml
+
+# (Delete existing contents.)
+# (Paste the COMPLETE pom.xml code from your lab manual.)
+# (Save using Ctrl+S and close Gedit.)
+
+# STEP 6: NAVIGATE TO SOURCE FOLDER
+cd src/main/java/com/example
+
+# STEP 7: CREATE JAVA APPLICATION FILE
+nano HelloworldApplication.java
+
+# (Paste the COMPLETE Java code from your lab manual.)
+# (Save: Ctrl+O, press Enter.)
+# (Exit Nano: Ctrl+X.)
+
+# STEP 8: RETURN TO PROJECT ROOT
+cd ../../../../..
+
+# (You should now be inside helloworld, where pom.xml is present.)
+
+# STEP 9: BUILD THE PROJECT
+mvn clean install
+
+# (Expected output: BUILD SUCCESS.)
+
+# STEP 10: RUN SPRING BOOT APPLICATION
+mvn spring-boot:run
+
+# (Expected output:
+# Tomcat started on port 8080
+# Started HelloworldApplication in X.XXX seconds)
+
+# STEP 11: OPEN FIREFOX
+# Enter this URL in the browser:
+# http://localhost:8080/hello
+
+# EXPECTED OUTPUT:
+# Hello World!
+--------------------------------------
+
+When Nano opens HelloworldApplication.java:
+
+
+package com.example.helloworld;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@SpringBootApplication
+public class HelloworldApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(HelloworldApplication.class, args);
+    }
+
+    @RestController
+    class HelloWorldController {
+        @GetMapping("/hello")
+        public String hello() {
+            return "Hello World!";
+        }
+    }
+}
+--------------------------------------------------
+Open pom.xml and replace its contents with:
+
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.example</groupId>
+  <artifactId>helloworld</artifactId>
+  <packaging>jar</packaging>
+  <version>1.0-SNAPSHOT</version>
+  <name>helloworld</name>
+  <url>http://maven.apache.org</url>
+
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>3.0.0</version>
+    <relativePath/>
+  </parent>
+
+  <dependencies>
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+      <version>3.8.1</version>
+      <scope>test</scope>
+    </dependency>
+
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+      </plugin>
+    </plugins>
+  </build>
+</project>
+----------------------------------------------------------------------------
