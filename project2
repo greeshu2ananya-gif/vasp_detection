@@ -1,0 +1,321 @@
+# STEP 1: CREATE LOCAL REPOSITORY
+
+mkdir folder_name
+cd folder_name
+ls
+git init
+git branch -M master
+
+# STEP 2: CREATE FIRST FILE
+
+gedit filename.exe
+
+# Type something in the file, save and close.
+
+git status
+# Displays the status of files in the Git repository (untracked files).
+
+git add filename.exe
+# Adds the particular file to the staging area.
+
+git status
+# Displays the status of staged files.
+
+git commit -m "Initial commit"
+# Saves the changes in the local repository.
+
+# STEP 3: CREATE SECOND FILE
+
+gedit 2.c
+
+# Type something in the file, save and close.
+
+git status
+# Displays the status of files.
+
+git add .
+# Adds all files to the staging area.
+
+git status
+# Displays the status of all staged files.
+
+git commit -m "Added second file"
+# Saves all staged changes in the local repository.
+
+# STEP 4: CONNECT TO GITHUB
+
+git remote add origin https://github.com/USERNAME/REPOSITORY.git
+# Connects the local repository to the GitHub remote repository.
+# Replace the URL with your actual repository URL.
+
+git branch
+# Shows the current branch.
+
+ls
+# Lists files in the directory.
+
+git push -u origin master
+# Pushes files to GitHub (first-time push).
+
+# (For subsequent pushes, use only: git push)
+
+# GITHUB AUTHENTICATION
+# Username: Your GitHub username (visible at the top-right of your profile).
+# Password: Personal Access Token (PAT), NOT your GitHub account password.
+#
+# To generate a token:
+# GitHub Profile → Settings → Developer Settings
+# → Personal Access Tokens → Tokens (classic)
+# → Generate new token → Generate new token (classic).
+# Give a name, select expiration and check the "repo" scope.
+# Click Generate token.
+# Copy the generated token.
+# (Paste this token as your password when Git asks for authentication.)
+
+# STEP 5: BRANCHING OPERATIONS
+
+git branch
+# Shows available branches.
+
+git branch branch_name
+# Creates a new branch.
+
+git branch
+# Displays all branches (* indicates the current branch).
+
+git checkout branch_name
+# Switches to the specified branch.
+
+# ALTERNATIVE: CREATE AND SWITCH TO A NEW BRANCH IN ONE COMMAND
+
+git checkout -b branch_name
+# Creates and switches to a new branch.
+
+# STEP 6: MODIFY FILE IN BRANCH
+
+gedit filename.exe
+
+# Modify the file, save and close.
+
+git status
+# Displays the modified file status.
+
+git add .
+# Adds all modified files to the staging area.
+
+git commit -m "Updated feature branch"
+# Commits the changes in the feature branch.
+
+# STEP 7: PUSH BRANCH TO GITHUB
+
+git push -u origin branch_name
+# Pushes the newly created branch to GitHub.
+# (The branch appears on GitHub after this command.)
+
+# STEP 8: MERGE BRANCH
+
+git checkout master
+# Switches back to the master branch.
+
+git merge branch_name
+# Merges the feature branch into the master branch.
+
+git push origin master
+# Pushes the merged changes to GitHub.
+
+# STEP 9: DELETE A BRANCH
+
+git checkout master
+# Switches to another branch before deleting.
+
+git branch -d branch_name
+# Deletes the specified local branch (after merging).
+
+# STEP 10: FETCH OPERATION
+
+git fetch origin
+# Fetches updates from GitHub but does not merge them into the local branch.
+
+git log origin/master
+# Displays the commit history of the remote master branch.
+
+git merge origin/master
+# Merges fetched changes into the current local branch.
+
+# STEP 11: PULL OPERATION
+
+git pull origin master
+# Fetches and merges updated code from GitHub into the local repository.
+
+ls
+# Lists files in the directory.
+
+# IMPORTANT FOR VIVA:
+# git fetch = Downloads updates but does not merge.
+# git merge = Merges changes into the current branch.
+# git pull = git fetch + git merge.
+------------------------------------------------------------------------------------------------------------------
+p1-viva notes
+# STEP 1: CREATE LOCAL REPOSITORY
+
+mkdir folder_name
+cd folder_name
+ls
+git init
+git branch -M master
+
+# STEP 2: CREATE FIRST FILE
+
+gedit filename.exe
+
+# Type something in the file, save and close.
+
+git status
+# Displays the status of files in the Git repository (untracked files).
+
+git add filename.exe
+# Adds the particular file to the staging area.
+
+git status
+# Displays the status of staged files.
+
+git commit -m "Initial commit"
+# Saves the changes in the local repository.
+
+# STEP 3: CREATE SECOND FILE
+
+gedit 2.c
+
+# Type something in the file, save and close.
+
+git status
+# Displays the status of files.
+
+git add .
+# Adds all files to the staging area.
+
+git status
+# Displays the status of all staged files.
+
+git commit -m "Added second file"
+# Saves all staged changes in the local repository.
+
+# STEP 4: CONNECT TO GITHUB
+
+git remote add origin https://github.com/USERNAME/REPOSITORY.git
+# Connects the local repository to the GitHub remote repository.
+# Replace the URL with your actual repository URL.
+
+git branch
+# Shows the current branch.
+
+ls
+# Lists files in the directory.
+
+git push -u origin master
+# Pushes files to GitHub (first-time push).
+
+# (For subsequent pushes, use only: git push)
+
+# GITHUB AUTHENTICATION
+# Username: Your GitHub username (visible at the top-right of your profile).
+# Password: Personal Access Token (PAT), NOT your GitHub account password.
+#
+# To generate a token:
+# GitHub Profile → Settings → Developer Settings
+# → Personal Access Tokens → Tokens (classic)
+# → Generate new token → Generate new token (classic).
+# Give a name, select expiration and check the "repo" scope.
+# Click Generate token.
+# Copy the generated token.
+# (Paste this token as your password when Git asks for authentication.)
+
+# STEP 5: BRANCHING OPERATIONS
+
+git branch
+# Shows available branches.
+
+git branch branch_name
+# Creates a new branch.
+
+git branch
+# Displays all branches (* indicates the current branch).
+
+git checkout branch_name
+# Switches to the specified branch.
+
+# ALTERNATIVE: CREATE AND SWITCH TO A NEW BRANCH IN ONE COMMAND
+
+git checkout -b branch_name
+# Creates and switches to a new branch.
+
+# STEP 6: MODIFY FILE IN BRANCH
+
+gedit filename.exe
+
+# Modify the file, save and close.
+
+git status
+# Displays the modified file status.
+
+git add .
+# Adds all modified files to the staging area.
+
+git commit -m "Updated feature branch"
+# Commits the changes in the feature branch.
+
+# STEP 7: PUSH BRANCH TO GITHUB
+
+git push -u origin branch_name
+# Pushes the newly created branch to GitHub.
+# (The branch appears on GitHub after this command.)
+
+# STEP 8: MERGE BRANCH
+
+git checkout master
+# Switches back to the master branch.
+
+git merge branch_name
+# Merges the feature branch into the master branch.
+
+git push origin master
+# Pushes the merged changes to GitHub.
+
+# STEP 9: DELETE A BRANCH
+
+git checkout master
+# Switches to another branch before deleting.
+
+git branch -d branch_name
+# Deletes the specified local branch (after merging).
+
+# STEP 10: FETCH OPERATION
+
+git fetch origin
+# Fetches updates from GitHub but does not merge them into the local branch.
+
+git log origin/master
+# Displays the commit history of the remote master branch.
+
+git merge origin/master
+# Merges fetched changes into the current local branch.
+
+# STEP 11: PULL OPERATION
+
+git pull origin master
+# Fetches and merges updated code from GitHub into the local repository.
+
+ls
+# Lists files in the directory.
+
+# IMPORTANT FOR VIVA:
+# git fetch = Downloads updates but does not merge.
+# git merge = Merges changes into the current branch.
+# git pull = git fetch + git merge.
+# git push = Uploads local commits to GitHub.
+# git commit = Saves changes in the local repository.
+---------------------------------------------------------------------------------------------------------------------------------------------------
+*******************************************************************************************************************************************************************************************************
+
+# git push = Uploads local commits to GitHub.
+# git commit = Saves changes in the local repository.
