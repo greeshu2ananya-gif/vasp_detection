@@ -462,3 +462,54 @@ Open pom.xml and replace its contents with:
   </build>
 </project>
 ----------------------------------------------------------------------------
+
+AIM:
+To build and test applications using Continuous Integration and deploy web applications using GitHub Actions.
+
+STEP 1: CREATE GITHUB REPOSITORY
+→ Login to GitHub.
+→ Click + → New repository.
+→ Repository name: web-helloworld-ci
+→ Select Public.
+→ Create repository.
+
+STEP 2: CREATE HTML FILE
+→ Click Add file → Create new file.
+→ Enter filename: index.html
+→ Write HTML code.
+→ Click Commit changes.
+
+STEP 3: CREATE GITHUB WORKFLOW FILE
+→ Click Add file → Create new file.
+→ Enter filename:
+  .github/workflows/deploy.yml
+
+→ (.github is a folder.
+   workflows is a folder inside .github.
+   deploy.yml is the YAML file inside workflows.)
+
+→ Paste the YAML workflow code.
+→ (YAML requires proper indentation.)
+→ Click Commit changes.
+
+STEP 4: CONFIGURE GITHUB PAGES
+→ Go to Settings (repository settings, NOT profile settings).
+→ Click Pages.
+→ Under Build and deployment:
+   Source → Select GitHub Actions.
+
+STEP 5: RUN GITHUB ACTIONS
+→ Go to Actions tab.
+→ Select the deployment workflow.
+→ Click Create or Update workflow if prompted.
+→ Wait for workflow execution.
+
+STEP 6: CHECK OUTPUT
+→ Green tick (✓) indicates successful deployment.
+→ Click the deployment link provided below.
+→ Website opens in the browser.
+
+RESULT:
+Successfully created and deployed a web application
+using GitHub Actions.
+
