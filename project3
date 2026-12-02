@@ -1,0 +1,229 @@
+
+==================================================
+PROGRAM 1: BASIC GIT OPERATIONS
+==================================================
+
+1. What is Git?
+Ans: Git is a distributed version control system used to track changes in source code.
+
+2. What is version control?
+Ans: Version control is a system used to manage and track changes made to files over time.
+
+3. What is a repository?
+Ans: A repository is a storage location where project files and their history are maintained.
+
+4. What is the difference between local and remote repository?
+Ans: Local repository is stored on our computer, whereas remote repository is stored on a server like GitHub.
+
+5. What is GitHub?
+Ans: GitHub is an online platform used to host Git repositories and collaborate with developers.
+
+6. What is git init?
+Ans: Initializes an empty Git repository in the current directory.
+
+7. What is git status?
+Ans: Displays the current status of files in the working directory and staging area.
+
+8. What is git add?
+Ans: Adds changes to the staging area before committing.
+git add filename = Adds a particular file.
+git add . = Adds all changes.
+
+9. What is git commit?
+Ans: Records the staged changes in the local repository.
+
+10. What is the use of -m in git commit?
+Ans: It allows us to provide a message describing the commit.
+
+11. What is git push?
+Ans: Uploads local commits to the remote repository.
+
+12. What is git pull?
+Ans: Fetches and merges changes from the remote repository into the current local branch.
+
+13. What is git fetch?
+Ans: Downloads updates from the remote repository without merging them into the current branch.
+
+14. What is git merge?
+Ans: Combines changes from another branch into the currently active branch.
+
+15. What is the difference between fetch and pull?
+Ans: Fetch only downloads updates, whereas pull downloads and merges updates.
+
+16. What is a branch in Git?
+Ans: A branch is an independent line of development within a repository.
+
+17. What is git checkout -b?
+Ans: Creates a new branch and switches to it.
+
+18. What is git branch -d?
+Ans: Deletes a local branch that has been merged.
+
+19. What is origin in Git?
+Ans: Origin is the default nickname given to a remote repository.
+
+20. What is the use of -u in git push -u origin master?
+Ans: It sets the upstream tracking branch for future push and pull operations.
+
+==================================================
+PROGRAM 2: SPRING BOOT APPLICATION USING MAVEN
+==================================================
+
+1. What is Maven?
+Ans: Maven is a build automation and project management tool used mainly for Java projects.
+
+2. What is the purpose of Maven?
+Ans: It manages dependencies, compiles code, runs tests and builds Java applications.
+
+3. What is Java?
+Ans: Java is a high-level, object-oriented programming language.
+
+4. What is a Maven project?
+Ans: A Maven project is a Java project managed using Maven conventions and configuration.
+
+5. What is an archetype in Maven?
+Ans: An archetype is a project template used to generate a new Maven project.
+
+6. What is groupId?
+Ans: It identifies the group or organization to which the project belongs.
+
+7. What is artifactId?
+Ans: It identifies the project name.
+
+8. What is a JAR file?
+Ans: JAR stands for Java Archive. It packages Java classes and resources into a single file.
+
+9. What is pom.xml?
+Ans: POM stands for Project Object Model. It contains project information, dependencies and build configurations.
+
+10. What are dependencies in pom.xml?
+Ans: Dependencies are external libraries required by the project.
+
+11. What is spring-boot-starter-web?
+Ans: It provides the libraries required to develop web applications and REST APIs using Spring Boot.
+
+12. What is Spring Boot?
+Ans: Spring Boot is a Java framework used to create standalone applications with minimal configuration.
+
+13. What is the difference between Spring and Spring Boot?
+Ans: Spring is a Java application framework, whereas Spring Boot simplifies Spring application development through auto-configuration and starter dependencies.
+
+14. What is mvn clean install?
+Ans: It cleans previous build files, compiles the project, runs tests, packages the application and installs the artifact locally.
+
+15. What is mvn spring-boot:run?
+Ans: It starts and runs the Spring Boot application.
+
+16. What is Tomcat?
+Ans: Apache Tomcat is a web server and servlet container used to run Java web applications.
+
+17. What is port 8080?
+Ans: It is the default port used by the embedded Tomcat server in our application.
+
+18. What is a REST API?
+Ans: REST API allows applications to communicate through HTTP requests and responses.
+
+19. What is @SpringBootApplication?
+Ans: It marks the main Spring Boot application class and enables auto-configuration and component scanning.
+
+20. What is @GetMapping("/hello")?
+Ans: It maps HTTP GET requests to the /hello URL to a particular method.
+
+==================================================
+PROGRAM 3: GITHUB ACTIONS – CI/CD AND DEVSECOPS
+==================================================
+
+1. What is DevOps?
+Ans: DevOps is a practice that combines development and operations to improve software delivery.
+
+2. What is CI?
+Ans: CI stands for Continuous Integration. It automatically builds and tests code whenever changes are pushed.
+
+3. What is CD?
+Ans: CD stands for Continuous Delivery or Continuous Deployment. It automates the process of preparing or deploying software.
+
+4. What is GitHub Actions?
+Ans: GitHub Actions is an automation platform used to build, test and deploy software directly from GitHub.
+
+5. What is a workflow?
+Ans: A workflow is an automated process defined using a YAML file.
+
+6. What is a YAML file?
+Ans: YAML is a human-readable data serialization format used for configuration files.
+
+7. What is the extension of a YAML file?
+Ans: .yml or .yaml
+
+8. Where are GitHub Actions workflow files stored?
+Ans: Inside the .github/workflows directory.
+
+9. What is the purpose of index.html?
+Ans: It defines the structure and content of a web page.
+
+10. What is CSS?
+Ans: CSS stands for Cascading Style Sheets. It is used to style web pages.
+
+11. What is JavaScript?
+Ans: JavaScript is a programming language used to add functionality and interactivity to web pages.
+
+12. What is automated testing?
+Ans: Automated testing uses tools and scripts to test software without manually performing every test.
+
+13. What is Node.js?
+Ans: Node.js is a JavaScript runtime environment that allows JavaScript to run outside a web browser.
+
+14. What is ESLint?
+Ans: ESLint is a tool used to identify JavaScript coding errors and quality issues.
+
+15. What is HTMLHint?
+Ans: HTMLHint is a tool used to validate HTML code.
+
+16. What is Stylelint?
+Ans: Stylelint is a tool used to check CSS code quality and errors.
+
+17. What is Trivy?
+Ans: Trivy is a security scanning tool used to detect vulnerabilities, misconfigurations and secrets.
+
+18. What is Gitleaks?
+Ans: Gitleaks is a security tool used to detect exposed secrets such as passwords and API keys in repositories.
+
+19. What is GitHub Pages?
+Ans: GitHub Pages is a hosting service used to publish websites directly from GitHub repositories.
+
+20. What does a green tick in GitHub Actions indicate?
+Ans: It indicates that the workflow execution was successful.
+
+==================================================
+IMPORTANT COMMON QUESTIONS
+==================================================
+
+1. What is the difference between HTML, CSS and JavaScript?
+Ans:
+HTML - Structure of a webpage.
+CSS - Styling of a webpage.
+JavaScript - Functionality of a webpage.
+
+2. What is a compiler?
+Ans: A compiler translates source code into another form, typically machine code or bytecode.
+
+3. What is localhost?
+Ans: Localhost refers to the current computer, usually represented by the IP address 127.0.0.1.
+
+4. What is an endpoint?
+Ans: An endpoint is a specific URL through which an application provides a service or response.
+
+5. What is automation?
+Ans: Automation is performing tasks automatically using predefined instructions or tools.
+
+6. What is the difference between build and run?
+Ans: Build prepares the application for execution, whereas run starts the application.
+
+7. What is the purpose of testing?
+Ans: Testing helps identify errors and verify that the application works correctly.
+
+8. What is a deployment?
+Ans: Deployment is the process of making an application available for users.
+
+==================================================
+END OF VIVA NOTES
+==================================================
