@@ -1,0 +1,367 @@
+https://chatgpt.com/share/6b1c37ab-2724-83e8-9766-acb87f140aa2?ogimg=plain
+ - chatgpt viva
+---------------------------------------------
+Experiment: Implementation of Security Scanning Using Trivy and GitHub Actions
+Aim
+To create a simple web application and perform automated security scanning and security report generation using Trivy and GitHub Actions.
+Procedure
+Step 1: Create a GitHub repository
+Open https://github.com and log in to your account.
+Click the + icon and select New repository.
+Enter the repository name as trivy-demo.
+Select repository visibility as Public.
+Enable Add a README file.
+Click Create repository.
+Step 2: Create the HTML file
+Click Add file → Create new file.
+Enter the filename index.html and type the following program:
+<html>
+<body>
+    <h1>Hello DevOps!</h1>
+    <p>Trivy Security Testing</p>
+</body>
+</html>
+Click Commit changes to save the file.
+Step 3: Create the GitHub Actions workflow
+Click Add file → Create new file.
+Enter the filename:
+.github/workflows/trivy.yml
+Type the following YAML program:
+name: Trivy Security Scan
+
+on: [push, pull_request]
+
+jobs:
+
+  checkout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+  scan:
+    needs: checkout
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Trivy Scan
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          format: json
+          output: trivy-report.json
+          exit-code: '0'
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trivy-report
+          path: trivy-report.json
+
+  report:
+    needs: scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: trivy-report
+
+      - name: Display Report
+        run: cat trivy-report.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Security-Report
+          path: trivy-report.json
+
+Click Commit changes to save the workflow.
+Step 4: Verify the repository structure
+The repository should contain the following files:
+trivy-demo/
+│
+├── README.md
+├── index.html
+│
+└── .github/
+    └── workflows/
+        └── trivy.yml
+Step 5: Execute the GitHub Actions workflow
+Open the Actions tab in the repository.
+Select Trivy Security Scan.
+Click the latest workflow execution.
+Select the scan job.
+Observe the Trivy scanning and report generation steps.
+Step 6: Verify the output
+The expected workflow execution status is:
+Trivy Security Scan
+Success
+Set up job
+Run actions/checkout@v4
+Trivy Scan
+Upload Report
+Post Run actions/checkout@v4
+Complete job
+Step 7: Download the security report
+Open the workflow execution Summary page.
+Scroll down to the Artifacts section.
+Click Security-Report to download the report.
+Extract the downloaded ZIP file.
+Open trivy-report.json to examine the security scanning results.
+Artifacts
+Security-Report
+trivy-report.json
+
+---------------------------------------
+Aim
+To create a Node.js web application, containerize it using Docker, and automate the process of building Docker images  using GitHub Actions.
+Procedure
+Step 1: Create a New Repository in GitHub
+Log in to GitHub.
+Click “New Repository” → give a name (e.g., node-docker-demo).
+Select Public or Private, and click Create Repository.
+Step 2: Create Node.js Application Files
+index.js
+const app = require('./app');
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`Server running on http://localhost:${PORT}`);
+});
+test.js
+const express = require('express');
+const app = express();
+app.get('/', (req, res) => res.send('{ "response": "Hello From DSCE" }'));
+app.get('/will', (req, res) => res.send('{ "response": "Hello World" }'));
+app.get('/ready', (req, res) => res.send('{ "response": "Great!, It works!" }'));
+module.exports = app;
+package.json
+{
+  "name": "node-docker-demo",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "mocha test.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "supertest": "^6.3.3",
+    "mocha": "^10.2.0"
+  }
+}
+Step 3: Create Dockerfile
+FROM node:latest
+WORKDIR /usr/src/app
+COPY package.json ./
+RUN npm install
+COPY . .
+EXPOSE 4000
+CMD [ "node", "index.js" ]
+Step 4: Create a Docker Hub Account
+Go to https://hub.docker.com.
+Create an account and note down your Docker Hub Username and Password (or access token).
+Create a new public repository, e.g., nodejs-app.
+Step 5: Add Docker Hub Secrets to GitHub
+Open your GitHub repository.
+Go to Settings → Secrets and variables → Actions → New repository secret.
+Add the following secrets:
+Secret Name
+Value
+DOCKER_SECRETUSER
+your_dockerhub_username
+DOCKER_PASSWORD
+your_dockerhub_password_or_access_token
+
+Step 6: Create GitHub Actions Workflow
+Create a folder .github/workflows in your repo and add a file named docker-publish.yml.
+.github/workflows/docker-publish.yml
+
+name: Publish Docker image 
+on:
+  push:
+    branches: ['main']
+jobs:
+  push_to_registry:
+    name: Push Docker image to Docker Hub
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v3
+        - name: Log in to Docker Hub
+          uses: docker/login-action@f054a8b539a109f9f41c372932f1ae047eff08c9
+          with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+      - name: Extract metadata (tags, labels) for Docker
+        id: meta
+        uses: docker/metadata-action@98669ae865ea3cffbcbaa878cf57c20bbf1c6c38
+        with:
+          images: csbsdevopslab/Node-JS #username of dockerhub/imagename
+
+Step 7: Verify Workflow Execution
+Go to your repository on GitHub → Actions tab.
+Select the workflow “Publish Docker Image”.
+Result
+A Node.js web application was successfully containerized using Docker, and a CI/CD pipeline was implemented in GitHub Actions to automatically build and publish Docker images to Docker Hub whenever code is pushed to the main branch.
+
+
+
+
+
+Output:
+
+--------------------
+
+Aim
+To create a Node.js web application, containerize it using Docker, and automate the process of building Docker images  using GitHub Actions.
+Procedure
+Step 1: Create a New Repository in GitHub
+Log in to GitHub.
+Click “New Repository” → give a name (e.g., node-docker-demo).
+Select Public or Private, and click Create Repository.
+Step 2: Create Node.js Application Files
+index.js
+const app = require('./app');
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`Server running on http://localhost:${PORT}`);
+});
+test.js
+const express = require('express');
+const app = express();
+app.get('/', (req, res) => res.send('{ "response": "Hello From DSCE" }'));
+app.get('/will', (req, res) => res.send('{ "response": "Hello World" }'));
+app.get('/ready', (req, res) => res.send('{ "response": "Great!, It works!" }'));
+module.exports = app;
+package.json
+{
+  "name": "node-docker-demo",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "mocha test.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "supertest": "^6.3.3",
+    "mocha": "^10.2.0"
+  }
+}
+Step 3: Create Dockerfile
+FROM node:latest
+WORKDIR /usr/src/app
+COPY package.json ./
+RUN npm install
+COPY . .
+EXPOSE 4000
+CMD [ "node", "index.js" ]
+Step 4: Create a Docker Hub Account
+Go to https://hub.docker.com.
+Create an account and note down your Docker Hub Username and Password (or access token).
+Create a new public repository, e.g., nodejs-app.
+Step 5: Add Docker Hub Secrets to GitHub
+Open your GitHub repository.
+Go to Settings → Secrets and variables → Actions → New repository secret.
+Add the following secrets:
+Secret Name
+Value
+DOCKER_SECRETUSER
+your_dockerhub_username
+DOCKER_PASSWORD
+your_dockerhub_password_or_access_token
+
+Step 6: Create GitHub Actions Workflow
+Create a folder .github/workflows in your repo and add a file named docker-publish.yml.
+.github/workflows/docker-publish.yml
+
+name: Publish Docker image 
+on:
+  push:
+    branches: ['main']
+jobs:
+  push_to_registry:
+    name: Push Docker image to Docker Hub
+    runs-on: ubuntu-latest
+    steps:
+   - name: Check out the repo
+        uses: actions/checkout@v3
+        - name: Log in to Docker Hub
+          uses: docker/login-action@f054a8b539a109f9f41c372932f1ae047eff08c9
+          with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+   - name: Extract metadata (tags, labels) for Docker
+        id: meta
+        uses: docker/metadata-action@98669ae865ea3cffbcbaa878cf57c20bbf1c6c38
+        with:
+          images: csbsdevopslab/Node-JS #username of dockerhub/imagename
+- name: Build and push Docker image
+        uses: docker/build-push-action@ad44023a93711e3deb337508980b4b5e9bcdc5dc
+        with:
+          context: .
+          push: true
+          tags: ${{ needs.prepare_metadata.outputs.tags }}
+          labels: ${{ needs.prepare_metadata.outputs.labels }}
+
+Step 7: Verify Workflow Execution
+Go to your repository on GitHub → Actions tab.
+Select the workflow “Publish Docker Image”.
+Check logs for “Build and push Docker image”.
+After success, visit your Docker Hub account — your image (nodejs-app) should appear
+Result
+A Node.js web application was successfully containerized using Docker, and a CI/CD pipeline was implemented in GitHub Actions to automatically build and publish Docker images to Docker Hub whenever code is pushed to the main branch.
+
+Output:
+
+
+yml file:
+
+name: Publish Docker Image
+
+on:
+  push:
+    branches: ['main']
+
+jobs:
+  prepare_metadata:
+    name: Prepare Docker metadata
+    runs-on: ubuntu-latest
+    outputs:
+      tags: ${{ steps.meta.outputs.tags }}
+      labels: ${{ steps.meta.outputs.labels }}
+    steps:
+      - name: Extract metadata (tags, labels) for Docker
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ananya2greeshma/prog6
+
+  build_and_push:
+    name: Build and Push Docker image
+    needs: prepare_metadata
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: true
+          tags: ${{ needs.prepare_metadata.outputs.tags }}
+          labels: ${{ needs.prepare_metadata.outputs.labels }}
+
+
+
+-------------------------
